@@ -1,4 +1,4 @@
-# Veyra — Intelligent Multi-LLM Router
+# Veyra Intelligent Multi-LLM Router
 
 Veyra is a full-stack application that accepts a user query through one API endpoint and routes it to the most appropriate free LLM available through OpenRouter. It supports automatic routing, user-selected models, model fallback, answer comparison, and chat sessions.
 
@@ -363,6 +363,3 @@ Deploy the generated `frontend/dist` directory.
 - Set `CORS_ORIGINS` to your deployed frontend domain before production deployment.
 - Do not send confidential information to free third-party model endpoints.
 
-## License
-
-This project is created for assignment and educational use.
