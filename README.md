@@ -363,3 +363,6 @@ Deploy the generated `frontend/dist` directory.
 - Set `CORS_ORIGINS` to your deployed frontend domain before production deployment.
 - Do not send confidential information to free third-party model endpoints.
 
+## License
+
+This project is created for assignment and educational use.
