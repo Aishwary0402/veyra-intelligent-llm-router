@@ -33,37 +33,37 @@ Different models have different strengths. A coding model may be better for debu
 ## Architecture
 
 ```mermaid
-flowchart LR
-    U[User] --> F[React frontend]
-    F -->|POST /v1/route| A[FastAPI backend]
-    A --> G[LangGraph routing flow]
-    G --> C[Task classifier]
-    C --> P[Model-selection policy]
-    P --> O[OpenRouter API]
-    O --> M1[Poolside]
-    O --> M2[Cohere]
-    O --> M3[Google]
-    O --> M4[NVIDIA]
-    O --> M5[Qwen]
-    O --> FR[OpenRouter free fallback]
-    O --> A
-    A --> F
+graph LR;
+    U["User"] --> F["React frontend"];
+    F -->|"POST /v1/route"| A["FastAPI backend"];
+    A --> G["LangGraph routing flow"];
+    G --> C["Task classifier"];
+    C --> P["Model selection policy"];
+    P --> O["OpenRouter API"];
+    O --> M1["Poolside"];
+    O --> M2["Cohere"];
+    O --> M3["Google"];
+    O --> M4["NVIDIA"];
+    O --> M5["Qwen"];
+    O --> FR["OpenRouter free fallback"];
+    O --> A;
+    A --> F;
 ```
 
 ### Backend flow
 
 ```mermaid
-flowchart TD
-    R[Receive user query] --> T[Classify task in LangGraph]
-    T --> S[Create ordered candidate list]
-    S --> Q{Manual model selected?}
-    Q -->|Yes| M[Call selected model]
-    Q -->|No| F[Call preferred model]
-    F --> OK{Successful response?}
-    OK -->|Yes| OUT[Return answer and routing metadata]
-    OK -->|No| NEXT[Try next fallback]
-    NEXT --> F
-    M --> OUT
+graph TD;
+    R["Receive user query"] --> T["Classify task in LangGraph"];
+    T --> S["Create ordered candidate list"];
+    S --> Q{"Manual model selected?"};
+    Q -->|"Yes"| M["Call selected model"];
+    Q -->|"No"| F["Call preferred model"];
+    F --> OK{"Successful response?"};
+    OK -->|"Yes"| OUT["Return answer and routing metadata"];
+    OK -->|"No"| NEXT["Try next fallback"];
+    NEXT --> F;
+    M --> OUT;
 ```
 
 ## Technology stack
